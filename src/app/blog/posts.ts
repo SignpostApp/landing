@@ -370,19 +370,20 @@ export const POSTS: Post[] = [
     related: ["is-asl-hard-to-learn", "best-way-to-learn-sign-language-at-home"],
     title: "How Long Does It Normally Take to Learn ASL?",
     description:
-      "How long does it take to learn ASL? An honest look at realistic timelines, what 'fluent' really means, and the one factor that decides how fast you progress.",
+      "How long does it take to learn ASL? The alphabet in hours, simple conversation in months, natural speed in a year or more, and the one habit that speeds it up.",
     excerpt:
       "It is the first question almost everyone asks, and the honest answer is “it depends.” Here is what it actually depends on, how you can accelerate, and where the bottlenecks are.",
     category: "Getting Started",
     tint: "indigo",
     date: "2026-05-21",
+    updated: "2026-12-01",
     // image: "/blog/how-long-does-it-take-to-learn-asl.jpg",
     imageAlt:
       "A calendar and a pair of hands signing, representing the time it takes to learn ASL.",
     body: [
       {
         type: "p",
-        text: "It is the first question almost everyone asks before they start: how long is this going to take? It is a fair question, and it deserves a real answer instead of an aspirational one. The honest response is that it depends, but that is only a useful answer if we are specific about what it depends on. So let us break down what actually shapes the timeline of learning American Sign Language, and what you can do about it.",
+        text: "Short answer: the ASL alphabet takes a few hours, a simple everyday conversation takes a few months of regular practice, and following a Deaf signer at full speed takes a year or more, about the same as any spoken second language. Those are three different finish lines, and the gap between them is why you will hear wildly different numbers. Here is what actually shapes the timeline, where learners stall, and the one habit that speeds everything up.",
       },
       { type: "h2", text: "First, define what “learning ASL” even means" },
       {
@@ -442,19 +443,20 @@ export const POSTS: Post[] = [
     related: ["how-long-does-it-take-to-learn-asl", "why-watching-videos-isnt-enough-to-learn-asl"],
     title: "Is ASL Hard to Learn? How beginners often get stuck",
     description:
-      "Is ASL hard to learn? Not the way people think. The five parts of every sign, why beginners stall, and the real obstacle that holds most learners back.",
+      "Is ASL hard to learn? No harder than a spoken language, but harder than most expect. The five parts of every sign, why learners stall, and how to get unstuck.",
     excerpt:
       "ASL is not harder than any other language, but it is harder than people expect, and for a reason almost no beginner sees coming.",
     category: "Learning ASL",
     tint: "sky",
     date: "2026-05-14",
+    updated: "2026-12-01",
     // image: "/blog/is-asl-hard-to-learn.jpg",
     imageAlt:
       "Close-up of expressive hands and face mid-sign, illustrating the parts of an ASL sign.",
     body: [
       {
         type: "p",
-        text: "There are two myths about how hard American Sign Language is to learn, and they sit at opposite extremes. The first is that it is easy, just gestures and pointing, something you can pick up from a weekend of videos. The second is that it is impossibly hard, a whole new language you could never really master as an adult. The truth, as usual, sits in between. ASL is not harder than learning any other second language, but it is harder than most beginners expect, and understanding why is the first step to getting unstuck.",
+        text: "Short answer: no, ASL is not harder to learn than a spoken second language. Most beginners can fingerspell their name within a few hours, hold a slow everyday conversation after a few months of regular practice, and follow a Deaf signer at natural speed after a year or more. What makes ASL feel hard is not what people expect. It is not the number of signs. It is that every sign has five parts, that your face carries grammar, and that almost nobody tells a beginner when they are getting it wrong. Here is what each of those means and how to get past it.",
       },
       { type: "h2", text: "It is a real language, not gestures" },
       {

@@ -1,9 +1,17 @@
 import generated from "@/data/signs.generated.json";
-import { CATEGORIES, SIGN_CONTENT, type SignCategory } from "@/data/sign-content";
+import {
+  CATEGORIES,
+  SIGN_CONTENT,
+  SIGN_EXTRAS,
+  type SignCategory,
+  type SignExample,
+  type SignParameters,
+} from "@/data/sign-content";
 import { DEMO_URL } from "@/app/_components/navData";
 import type { SignVideo } from "@/lib/youtube";
 
 export { youTubeEmbedUrl, youTubeThumbnail, youTubeWatchUrl, type SignVideo } from "@/lib/youtube";
+export type { SignExample, SignParameters } from "@/data/sign-content";
 
 export type SignKind = "gesture" | "letter" | "number";
 
@@ -30,6 +38,10 @@ export interface Sign {
   aka: string[];
   video: SignVideo | null;
   image: { src: string; alt: string } | null;
+  parameters: SignParameters | null;
+  memory: string | null;
+  example: SignExample | null;
+  variations: string[];
   trained: boolean;
   authored: boolean;
 }
@@ -51,6 +63,7 @@ function resolveCategory(name: string | null): SignCategory {
 
 function buildSign(entry: GeneratedEntry): Sign {
   const authored = SIGN_CONTENT[entry.slug];
+  const extras = SIGN_EXTRAS[entry.slug];
   const content = entry.appContent ?? authored ?? null;
   const categoryName = authored?.category ?? entry.appCategory;
   return {
@@ -71,6 +84,10 @@ function buildSign(entry: GeneratedEntry): Sign {
             alt: `Hand forming the letter ${entry.label} in the ASL manual alphabet`,
           }
         : null,
+    parameters: extras?.parameters ?? null,
+    memory: extras?.memory ?? null,
+    example: extras?.example ?? null,
+    variations: extras?.variations ?? [],
     trained: entry.trained,
     authored: content !== null,
   };
@@ -158,6 +175,11 @@ export function signDisplayName(sign: Sign): string {
   return sign.kind === "gesture" ? sign.term : sign.label;
 }
 
+const DANGLING_WORDS = new Set([
+  "a", "an", "and", "are", "as", "at", "but", "by", "for", "from", "in", "into", "is", "it", "its",
+  "of", "on", "or", "so", "that", "the", "then", "to", "toward", "until", "which", "with", "your",
+]);
+
 export function signDescription(sign: Sign): string {
   const suffix = !sign.video
     ? sign.trained
@@ -169,8 +191,19 @@ export function signDescription(sign: Sign): string {
   const base = sign.summary.replace(/\s+/g, " ").trim();
   const room = 158 - suffix.length;
   if (base.length <= room) return `${base}${suffix}`;
+  const sentences = base.match(/[^.!?]+[.!?]+/g)?.map((sentence) => sentence.trim()) ?? [];
+  let head = "";
+  for (const sentence of sentences) {
+    const next = head ? `${head} ${sentence}` : sentence;
+    if (next.length > room) break;
+    head = next;
+  }
+  if (head) return `${head}${suffix}`;
   const cut = base.slice(0, room);
   const lastSpace = cut.lastIndexOf(" ");
-  const head = (lastSpace > room * 0.5 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.-]+$/, "");
-  return `${head}.${suffix}`;
+  const words = (lastSpace > room * 0.5 ? cut.slice(0, lastSpace) : cut)
+    .replace(/[\s,;:.-]+$/, "")
+    .split(" ");
+  while (words.length > 1 && DANGLING_WORDS.has(words[words.length - 1].toLowerCase())) words.pop();
+  return `${words.join(" ")}.${suffix}`;
 }

@@ -15,14 +15,14 @@ const ALL_SIGNS = getAllSigns();
 const VIDEO_COUNT = ALL_SIGNS.filter((sign) => sign.video).length;
 const TRAINED_COUNT = ALL_SIGNS.filter((sign) => sign.trained).length;
 
-const TITLE = "ASL Dictionary: How to Sign 200+ Words, Letters, and Numbers";
+const TITLE = "American Sign Language (ASL) Dictionary: 200+ Signs";
 const DESCRIPTION = `Look up ${ALL_SIGNS.length} ASL signs, letters, and numbers. Every entry has step-by-step instructions, ${VIDEO_COUNT} have a video, and ${TRAINED_COUNT} can be practiced with your webcam for free.`;
 
 export const metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: "/signs",
-  image: ogImage("ASL Dictionary", "How to sign 200+ words, letters, and numbers, with free webcam practice."),
+  image: ogImage("American Sign Language Dictionary", "How to sign 200+ words, letters, and numbers, with free webcam practice."),
 });
 
 export default function DictionaryIndexPage() {
@@ -78,10 +78,10 @@ export default function DictionaryIndexPage() {
         <header className="mt-8 max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Reference</p>
           <h1 className="mt-4 text-[2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-slate-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-            ASL Dictionary
+            American Sign Language Dictionary
           </h1>
           <p className="mt-5 text-base leading-relaxed text-slate-600 text-pretty sm:text-lg">
-            Every sign Signpost teaches, organized by topic. Each entry breaks down the handshape and
+            Every ASL sign Signpost teaches, organized by topic. Each entry breaks down the handshape and
             movement step by step and lists the mistakes beginners make. Word signs include a video of a
             signer, and letters include an illustration of the handshape. Most signs can be practiced with
             your webcam, which checks your form as you sign.
@@ -92,6 +92,21 @@ export default function DictionaryIndexPage() {
             <span>{trainedCount} with webcam practice</span>
             <span>{groups.length} topics</span>
           </div>
+          <p className="mt-6 text-sm leading-relaxed text-slate-600">
+            New to ASL? Read{" "}
+            <Link href="/blog/is-asl-hard-to-learn" className="font-medium text-accent hover:text-accent-strong">
+              is ASL hard to learn?
+            </Link>{" "}
+            and{" "}
+            <Link href="/blog/how-long-does-it-take-to-learn-asl" className="font-medium text-accent hover:text-accent-strong">
+              how long it takes to learn ASL
+            </Link>{" "}
+            first, then start with the{" "}
+            <Link href="/asl-alphabet" className="font-medium text-accent hover:text-accent-strong">
+              alphabet
+            </Link>
+            .
+          </p>
         </header>
 
         <section aria-labelledby="topics-heading" className="mt-14">

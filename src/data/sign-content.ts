@@ -6,6 +6,25 @@ export interface AuthoredSign {
   aka?: string[];
 }
 
+export interface SignParameters {
+  handshape: string;
+  location: string;
+  movement: string;
+  hands: "One hand" | "Two hands";
+}
+
+export interface SignExample {
+  gloss: string;
+  english: string;
+}
+
+export interface SignExtras {
+  parameters?: SignParameters;
+  memory?: string;
+  example?: SignExample;
+  variations?: string[];
+}
+
 export interface SignCategory {
   name: string;
   slug: string;
@@ -1714,5 +1733,440 @@ export const SIGN_CONTENT: Record<string, AuthoredSign> = {
       "The same sign means ART with a slightly longer stroke.",
     ],
     aka: ["Art"],
+  },
+};
+
+export const SIGN_EXTRAS: Record<string, SignExtras> = {
+  history: {
+    parameters: {
+      handshape: "H, index and middle fingers together",
+      location: "Neutral space in front of the chest",
+      movement: "Two short bounces downward",
+      hands: "One hand",
+    },
+    memory: "H for history, bouncing down a timeline. The two bounces are the sign marking off years.",
+    example: { gloss: "DEAF HISTORY, I WANT LEARN", english: "I want to learn Deaf history." },
+    variations: [
+      "Some signers make a single longer downward movement instead of two bounces, especially in fast conversation.",
+    ],
+  },
+  hire: {
+    parameters: {
+      handshape: "Flat open hand, palm up",
+      location: "Starts out to the dominant side at chest height",
+      movement: "One smooth arc in toward the body",
+      hands: "One hand",
+    },
+    memory: "You are scooping someone in toward you. The same scoop welcomes a guest or invites a friend, so think of it as pulling a person onto your side.",
+    example: { gloss: "COMPANY HIRE-me", english: "The company hired me." },
+    variations: [
+      "HIRE is directional. Sweeping toward yourself means you were hired; sweeping from yourself toward someone else means you hired them.",
+    ],
+  },
+  up: {
+    parameters: {
+      handshape: "V on a flat palm",
+      location: "Non-dominant palm held up at chest height",
+      movement: "The V swings from lying flat to standing on its fingertips",
+      hands: "Two hands",
+    },
+    memory: "The two fingers are a pair of legs. They start lying in bed and end standing on the floor.",
+    example: { gloss: "MORNING, I GET-UP EARLY", english: "I get up early in the morning." },
+    variations: [
+      "Plain UP, the direction, is an index finger pointing upward and lifting a few inches. The app teaches GET UP because it is the version used in everyday sentences.",
+    ],
+  },
+  now: {
+    parameters: {
+      handshape: "Y on both hands, palms up",
+      location: "In front of the torso",
+      movement: "One sharp drop",
+      hands: "Two hands",
+    },
+    memory: "Both hands slam the present moment down in front of you. Right here, right now.",
+    example: { gloss: "NOW I GO HOME", english: "I am going home now." },
+    variations: [
+      "Bent open hands are often used instead of Y handshapes. The drop is what carries the meaning.",
+      "A double drop shifts the meaning to TODAY.",
+    ],
+  },
+  work: {
+    parameters: {
+      handshape: "S fists on both hands",
+      location: "Dominant wrist on the back of the non-dominant wrist, chest height",
+      movement: "Two taps",
+      hands: "Two hands",
+    },
+    memory: "One fist hammers on the other like a tool on a workbench.",
+    example: { gloss: "YESTERDAY I WORK", english: "I worked yesterday." },
+    variations: [
+      "Repeating the taps in a steady rhythm means WORKING or KEEP WORKING.",
+    ],
+  },
+  "number-4": {
+    parameters: {
+      handshape: "Four fingers up, thumb folded across the palm",
+      location: "Chest to shoulder height, palm toward you",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "Four fingers up with the thumb hiding. Hide the thumb or it turns into 5.",
+    example: { gloss: "I HAVE 4 SISTER", english: "I have four sisters." },
+  },
+  your: {
+    parameters: {
+      handshape: "Flat open hand, palm out",
+      location: "Toward the person you mean",
+      movement: "A short push forward",
+      hands: "One hand",
+    },
+    memory: "MY is a flat hand on your own chest. Turn it around and push it at someone else and it becomes YOUR.",
+    example: { gloss: "YOUR NAME WHAT?", english: "What is your name?" },
+  },
+  know: {
+    parameters: {
+      handshape: "Flat hand with slightly bent fingers",
+      location: "Temple or forehead",
+      movement: "One or two taps",
+      hands: "One hand",
+    },
+    memory: "You are tapping the place where knowledge lives.",
+    example: { gloss: "YOU KNOW MY SISTER?", english: "Do you know my sister?" },
+    variations: [
+      "Add a headshake and the sign becomes DON'T KNOW, often with the hand flipping outward off the forehead.",
+    ],
+  },
+  "letter-f": {
+    parameters: {
+      handshape: "F, index finger and thumb in a circle, three fingers up",
+      location: "Shoulder height, palm forward",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "It is the OK gesture with the three free fingers standing tall.",
+    example: { gloss: "MY NAME fs-F-A-Y-E", english: "My name is Faye." },
+  },
+  "letter-h": {
+    parameters: {
+      handshape: "H, index and middle fingers together",
+      location: "Shoulder height, fingers pointing to the side",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "Two fingers lying on their side, like the crossbar of an H that has tipped over.",
+    example: { gloss: "MY NAME fs-H-A-N-K", english: "My name is Hank." },
+  },
+  yesterday: {
+    parameters: {
+      handshape: "A or Y",
+      location: "Thumb on the chin, moving back along the jaw",
+      movement: "One arc backward toward the ear",
+      hands: "One hand",
+    },
+    memory: "In ASL the past is behind you. YESTERDAY reaches back over your shoulder, TOMORROW moves forward from the chin.",
+    example: { gloss: "YESTERDAY I SICK", english: "I was sick yesterday." },
+    variations: [
+      "The A handshape and the Y handshape are both standard. The backward arc from the chin is what matters.",
+    ],
+  },
+  today: {
+    parameters: {
+      handshape: "Y or bent open hands, palms up",
+      location: "In front of the body",
+      movement: "A small drop, once or twice",
+      hands: "Two hands",
+    },
+    memory: "TODAY is NOW said twice. You are planting the whole day in front of you.",
+    example: { gloss: "TODAY RAIN", english: "It is raining today." },
+    variations: [
+      "Signing NOW followed by DAY, a flat hand arcing down onto the non-dominant arm, is the other common form.",
+    ],
+  },
+  neighbor: {
+    parameters: {
+      handshape: "Bent hands, then flat hands",
+      location: "In front of the chest",
+      movement: "Dominant hand moves to the other hand, then both hands move straight down",
+      hands: "Two hands",
+    },
+    memory: "NEAR plus PERSON: a person who lives near you.",
+    example: { gloss: "MY NEIGHBOR DEAF", english: "My neighbor is Deaf." },
+  },
+  "letter-o": {
+    parameters: {
+      handshape: "O, all fingertips touching the thumb",
+      location: "Shoulder height, palm to the side",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "The hand simply draws the letter. Keep it round, because a flattened O is a different handshape.",
+    example: { gloss: "I LIVE fs-O-H-I-O", english: "I live in Ohio." },
+  },
+  "number-7": {
+    parameters: {
+      handshape: "Ring finger touching the thumb, other fingers up",
+      location: "Chest height, palm forward",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "Six through nine walk across the hand: 6 is the pinky, 7 the ring finger, 8 the middle finger, 9 the index finger, each one touching the thumb.",
+    example: { gloss: "I HAVE 7 COUSIN", english: "I have seven cousins." },
+  },
+  "number-3": {
+    parameters: {
+      handshape: "Thumb, index, and middle fingers extended",
+      location: "Chest height, palm toward you",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "ASL counts the thumb. Hearing people usually hold up index, middle, and ring; in ASL that shape is a W, not a 3.",
+    example: { gloss: "I HAVE 3 BROTHER", english: "I have three brothers." },
+  },
+  sorry: {
+    parameters: {
+      handshape: "A fist",
+      location: "Center of the chest",
+      movement: "Small circles",
+      hands: "One hand",
+    },
+    memory: "You are rubbing an ache over your heart. The face does half the work.",
+    example: { gloss: "I LATE, SORRY", english: "Sorry I am late." },
+    variations: [
+      "Larger, slower circles with a pained expression intensify it to VERY SORRY.",
+    ],
+  },
+  "letter-e": {
+    parameters: {
+      handshape: "E, fingertips curled down onto the thumb",
+      location: "Shoulder height, palm forward",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "A claw that has closed all the way down. The fingertips rest on the thumb, not in front of it.",
+    example: { gloss: "MY NAME fs-E-V-E", english: "My name is Eve." },
+  },
+  like: {
+    parameters: {
+      handshape: "Open hand closing to thumb and middle finger together",
+      location: "Starts on the center of the chest",
+      movement: "Pulls outward while the two fingers pinch",
+      hands: "One hand",
+    },
+    memory: "You are drawing a feeling out of your chest and holding onto it.",
+    example: { gloss: "I LIKE COFFEE", english: "I like coffee." },
+    variations: [
+      "With a headshake and the hand flicking open as it moves out, the sign becomes DON'T LIKE.",
+    ],
+  },
+  no: {
+    parameters: {
+      handshape: "Index and middle fingers over the thumb",
+      location: "Neutral space in front of the shoulder",
+      movement: "One quick snap closed",
+      hands: "One hand",
+    },
+    memory: "It is a fast fingerspelled N-O squeezed into one motion, like a little mouth snapping shut.",
+    example: { gloss: "NO, I NOT GO", english: "No, I am not going." },
+    variations: [
+      "A soft, slow snap is a gentle no. A single hard snap with a firm face is emphatic.",
+    ],
+  },
+  listen: {
+    parameters: {
+      handshape: "Cupped hand, palm forward",
+      location: "Beside the ear",
+      movement: "Held still, often with the head tilting toward it",
+      hands: "One hand",
+    },
+    memory: "You are cupping your ear to catch a faint sound.",
+    example: { gloss: "LISTEN, IMPORTANT", english: "Listen, this is important." },
+  },
+  heart: {
+    parameters: {
+      handshape: "Open hand with the middle finger bent forward",
+      location: "Chest, over the heart",
+      movement: "One or two taps",
+      hands: "One hand",
+    },
+    memory: "The bent middle finger is the touching handshape used for feelings. Here it touches the heart itself.",
+    example: { gloss: "TOMORROW I SEE HEART DOCTOR", english: "I am seeing the heart doctor tomorrow." },
+    variations: [
+      "Tracing the outline of a heart on the chest with both index fingers is the other common version, especially for the romantic sense.",
+    ],
+  },
+  watch: {
+    parameters: {
+      handshape: "V",
+      location: "Starts in front of the eyes",
+      movement: "Moves outward toward the thing watched and holds",
+      hands: "One hand",
+    },
+    memory: "The two fingers are your two eyes, aimed at whatever you are watching and parked there.",
+    example: { gloss: "TONIGHT I WATCH MOVIE", english: "I am watching a movie tonight." },
+    variations: [
+      "LOOK is the same movement without the hold. For a wristwatch, tap the back of your wrist instead.",
+    ],
+  },
+  you: {
+    parameters: {
+      handshape: "Index finger",
+      location: "Toward the person you are addressing",
+      movement: "A direct point",
+      hands: "One hand",
+    },
+    memory: "Pointing is grammar in ASL, not rudeness. Point at the person and you have said YOU.",
+    example: { gloss: "YOU DEAF YOU?", english: "Are you Deaf?" },
+    variations: [
+      "Sweeping the point across a group means YOU ALL.",
+    ],
+  },
+  "letter-w": {
+    parameters: {
+      handshape: "W, index, middle, and ring fingers up",
+      location: "Shoulder height, palm forward",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "Three fingers up for the three points of a W. Four fingers up is the number 4.",
+    example: { gloss: "I LIVE fs-W-A-C-O", english: "I live in Waco." },
+  },
+  drink: {
+    parameters: {
+      handshape: "C",
+      location: "At the mouth",
+      movement: "Tips toward the mouth like lifting a cup",
+      hands: "One hand",
+    },
+    memory: "You are holding an invisible glass and taking a sip.",
+    example: { gloss: "I WANT DRINK WATER", english: "I want to drink some water." },
+    variations: [
+      "A small, quick tip is a sip. A slow, large tip with a wider C is a gulp or a whole drink.",
+    ],
+  },
+  "number-8": {
+    parameters: {
+      handshape: "Middle finger touching the thumb, other fingers up",
+      location: "Chest height, palm forward",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "The 6 to 9 countdown moves across the hand from pinky to index finger, and 8 lands on the middle finger.",
+    example: { gloss: "CLASS START TIME-8", english: "Class starts at eight o'clock." },
+  },
+  hungry: {
+    parameters: {
+      handshape: "C, palm toward you",
+      location: "Base of the throat moving down the chest",
+      movement: "One downward stroke",
+      hands: "One hand",
+    },
+    memory: "The C is an empty passage for food, traced from your throat toward your stomach.",
+    example: { gloss: "I HUNGRY. YOU?", english: "I am hungry. Are you?" },
+    variations: [
+      "Repeating the stroke quickly turns the meaning toward WISH or CRAVE.",
+    ],
+  },
+  hospital: {
+    parameters: {
+      handshape: "H",
+      location: "Upper part of the non-dominant arm",
+      movement: "Two short strokes that form a cross",
+      hands: "One hand",
+    },
+    memory: "You are drawing a medical cross on your sleeve with an H for hospital.",
+    example: { gloss: "MY MOTHER WORK HOSPITAL", english: "My mother works at a hospital." },
+  },
+  home: {
+    parameters: {
+      handshape: "Flattened O",
+      location: "Mouth, then the cheek near the ear",
+      movement: "Touch, then move back and touch again",
+      hands: "One hand",
+    },
+    memory: "Home is where you eat and where you sleep: the fingertips touch the mouth for EAT and the cheek for SLEEP.",
+    example: { gloss: "TONIGHT I STAY HOME", english: "I am staying home tonight." },
+    variations: [
+      "Many signers shorten it to two taps on the cheek without travelling from the mouth.",
+    ],
+  },
+  fever: {
+    parameters: {
+      handshape: "Flat hand, back of the hand toward the forehead",
+      location: "Forehead",
+      movement: "Held in place",
+      hands: "One hand",
+    },
+    memory: "You are checking a temperature the way a parent does, with the back of the hand.",
+    example: { gloss: "MY DAUGHTER HAVE FEVER", english: "My daughter has a fever." },
+    variations: [
+      "The other common form runs the dominant index finger up and down the non-dominant index finger, like mercury rising in a thermometer.",
+    ],
+  },
+  "letter-p": {
+    parameters: {
+      handshape: "P, a K handshape pointing downward",
+      location: "Shoulder height, palm down",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "P is just K pointed at the floor, with the middle finger leading the way down.",
+    example: { gloss: "MY DOG NAME fs-P-I-P", english: "My dog's name is Pip." },
+  },
+  "letter-i": {
+    parameters: {
+      handshape: "I, pinky up with a closed fist",
+      location: "Shoulder height, palm forward",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "The smallest finger for the thinnest letter. Let the thumb stick out too and it becomes Y.",
+    example: { gloss: "MY NAME fs-I-R-I-S", english: "My name is Iris." },
+  },
+  milk: {
+    parameters: {
+      handshape: "Fist opening and closing",
+      location: "Neutral space at chest height",
+      movement: "Two squeezes",
+      hands: "One hand",
+    },
+    memory: "You are milking a cow. ORANGE uses the same squeeze up at the chin, where you would squeeze juice into your mouth.",
+    example: { gloss: "MILK, I DON'T-LIKE", english: "I don't like milk." },
+  },
+  go: {
+    parameters: {
+      handshape: "Index fingers on both hands",
+      location: "Neutral space in front of the chest",
+      movement: "Flick forward and away from the body",
+      hands: "Two hands",
+    },
+    memory: "Two fingers set off in the direction you are heading. Point them where you are going.",
+    example: { gloss: "TOMORROW I GO SCHOOL", english: "I am going to school tomorrow." },
+    variations: [
+      "One hand alone works for a quick GO or LEAVE.",
+      "Pointing the fingers toward yourself means COME.",
+    ],
+  },
+  "letter-k": {
+    parameters: {
+      handshape: "K, index up, middle finger angled out, thumb between them",
+      location: "Shoulder height, palm forward",
+      movement: "Held still",
+      hands: "One hand",
+    },
+    memory: "A V with the thumb propping up the middle finger from underneath. Point the whole thing down and you have P.",
+    example: { gloss: "MY NAME fs-K-A-T-E", english: "My name is Kate." },
+  },
+  sign: {
+    parameters: {
+      handshape: "Index fingers on both hands, palms out",
+      location: "Neutral space in front of the chest",
+      movement: "Alternating circles back toward the body",
+      hands: "Two hands",
+    },
+    memory: "Your two index fingers are two hands talking, rolling over each other in conversation.",
+    example: { gloss: "YOU SIGN YOU?", english: "Do you sign?" },
+    variations: [
+      "Add LANGUAGE afterward for SIGN LANGUAGE. On its own, SIGN also covers SIGNING as an activity.",
+    ],
   },
 };

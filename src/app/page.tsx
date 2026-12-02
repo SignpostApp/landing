@@ -1,5 +1,6 @@
 import LandingPage from "./LandingPage";
 import { formatDate, getAllPosts } from "./blog/posts";
+import { HOME_JSON_LD } from "@/lib/home-schema";
 import { SITE_DESCRIPTION, SITE_TITLE, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,5 +20,10 @@ export default function Page() {
       dateLabel: formatDate(date),
     }));
 
-  return <LandingPage latestPosts={latestPosts} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: HOME_JSON_LD }} />
+      <LandingPage latestPosts={latestPosts} />
+    </>
+  );
 }
