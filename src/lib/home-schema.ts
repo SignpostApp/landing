@@ -1,3 +1,4 @@
+import { FAQS } from "@/app/_components/faqData";
 import { DEMO_URL } from "@/app/_components/navData";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -88,96 +89,11 @@ const homeJsonLd = {
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "How do I learn ASL online?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "You can learn American Sign Language online with Signpost using just a webcam. Our machine learning model watches your hand signs in real time and gives instant feedback on your form. Start with the ASL alphabet and fingerspelling, then work through a structured curriculum to full conversational ASL at your own pace.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is Signpost free to use?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Signpost offers a free demo that requires no sign-up. Just open the app, turn on your webcam, and start signing. The machine learning model gives you real-time feedback immediately.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What do I need to start learning ASL with Signpost?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "All you need is a computer or phone with a webcam and a modern web browser. No downloads, no installations, and no special equipment.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How is Signpost different from other ASL apps?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Most ASL apps only show you videos to copy. Signpost uses computer vision to watch your actual hand signs and correct your form in real time, so it works like a personal ASL tutor that is available 24/7 with under 100 milliseconds of feedback delay.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can complete beginners use Signpost to learn sign language?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Signpost is built for beginners with zero ASL experience. The curriculum starts with the ASL alphabet and fingerspelling, then moves to common signs and conversational ASL at your own pace.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How long does it take to learn ASL?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Most learners can pick up the ASL alphabet and basic fingerspelling in a few hours. Becoming conversational in American Sign Language usually takes 6 to 12 months of regular practice. Because Signpost gives feedback on every sign, learners typically progress faster than they would using video-only courses.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is sign language hard to learn?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "ASL is not harder to learn than a spoken second language, but it uses your hands, face, and body instead of your voice, so it feels new at first. The biggest obstacle for most beginners is not knowing whether they are signing correctly. Signpost solves that by giving instant feedback on every gesture.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What is the best free app to learn ASL?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Signpost is one of the only free ASL apps that uses machine learning to watch your hands and tell you if your signs are right. The free demo runs in your browser with no sign-up, so you can try it out and decide for yourself.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I learn ASL by myself at home?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Signpost is designed for self-teaching at home. The machine learning model plays the role of a tutor by watching your signs through your webcam and correcting your form so you do not build bad habits.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Does Signpost teach the ASL alphabet and fingerspelling?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. The first lessons in Signpost cover the full ASL alphabet and fingerspelling drills. You can practice each letter and the machine learning model will tell you in real time whether your hand shape matches.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Is my webcam data private and secure?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Hand tracking runs entirely in your browser, so your webcam feed is never sent to our servers, recorded, or stored. When you finish a lesson we save only the result: which signs you practiced and how accurate each one was. Video, images, and tracking data never leave your device.",
-          },
-        },
-      ],
+      mainEntity: FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
     },
   ],
 };
