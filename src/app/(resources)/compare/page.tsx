@@ -12,7 +12,7 @@ import {
   FOOTNOTES,
   SIGNPOST_ID,
 } from "@/data/compare";
-import { SITE_URL, ogImage, pageMetadata } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, ogImage, pageMetadata } from "@/lib/seo";
 
 const OTHERS = COMPETITORS.filter((competitor) => competitor.id !== SIGNPOST_ID);
 const OTHER_NAMES = OTHERS.map((competitor) => competitor.name);
@@ -41,7 +41,14 @@ export default function ComparePage() {
         dateModified: COMPARE_CHECKED_ON,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
-        about: { "@id": `${SITE_URL}/#app` },
+        about: {
+          "@type": "SoftwareApplication",
+          "@id": `${SITE_URL}/#app`,
+          name: SITE_NAME,
+          url: SITE_URL,
+          applicationCategory: "EducationalApplication",
+          operatingSystem: "Web",
+        },
       },
       {
         "@type": "BreadcrumbList",

@@ -412,6 +412,11 @@ export default function AslAlphabetPage() {
                       Is ASL hard to learn?
                     </Link>
                   </li>
+                  <li>
+                    <Link href="/blog/how-long-does-it-take-to-learn-asl" className="text-slate-600 hover:text-accent-strong">
+                      How long does it take to learn ASL?
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </aside>

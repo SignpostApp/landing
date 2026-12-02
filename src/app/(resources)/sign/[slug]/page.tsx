@@ -228,6 +228,27 @@ export default async function SignPage({ params }: { params: Promise<{ slug: str
             </div>
 
             <div className="space-y-10">
+              {sign.parameters ? (
+                <section aria-labelledby="glance-heading">
+                  <h2 id="glance-heading" className="text-xl font-semibold tracking-tight text-slate-900">
+                    {name} at a glance
+                  </h2>
+                  <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
+                    {[
+                      ["Handshape", sign.parameters.handshape],
+                      ["Location", sign.parameters.location],
+                      ["Movement", sign.parameters.movement],
+                      ["Hands", sign.parameters.hands],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{label}</dt>
+                        <dd className="mt-1 text-[0.95rem] leading-relaxed text-slate-700">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ) : null}
+
               {sign.steps.length > 0 ? (
                 <section aria-labelledby="steps-heading">
                   <h2 id="steps-heading" className="text-xl font-semibold tracking-tight text-slate-900">
@@ -261,9 +282,52 @@ export default async function SignPage({ params }: { params: Promise<{ slug: str
                   </ul>
                 </section>
               ) : null}
+
+              {sign.variations.length > 0 ? (
+                <section aria-labelledby="variations-heading">
+                  <h2 id="variations-heading" className="text-xl font-semibold tracking-tight text-slate-900">
+                    Variations
+                  </h2>
+                  <ul className="mt-5 space-y-3">
+                    {sign.variations.map((variation) => (
+                      <li key={variation} className="flex gap-3 text-[0.95rem] leading-relaxed text-slate-600">
+                        <span aria-hidden className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
+                        <span>{variation}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
             </div>
           </div>
         </div>
+
+        {sign.memory || sign.example ? (
+          <section aria-labelledby="use-heading" className="mx-auto mt-16 max-w-[1100px] px-6 lg:px-10">
+            <h2 id="use-heading" className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
+              Remember it and use it
+            </h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {sign.memory ? (
+                <div className="rounded-2xl bg-surface p-6 ring-1 ring-slate-200/70">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">How to remember {name}</p>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-slate-700">{sign.memory}</p>
+                </div>
+              ) : null}
+              {sign.example ? (
+                <div className="rounded-2xl bg-surface p-6 ring-1 ring-slate-200/70">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{name} in a sentence</p>
+                  <p className="mt-3 font-mono text-sm tracking-wide text-slate-900">{sign.example.gloss}</p>
+                  <p className="mt-2 text-[0.95rem] text-slate-700">{sign.example.english}</p>
+                  <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                    Glosses are written in capitals in ASL word order. A hyphen joins English words that are one
+                    sign, and fs- marks a fingerspelled word.
+                  </p>
+                </div>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
 
         {related.length > 0 ? (
           <section
@@ -303,14 +367,18 @@ export default async function SignPage({ params }: { params: Promise<{ slug: str
           <h2 id="keep-learning-heading" className="text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
             Keep learning
           </h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
-            <Link href="/signs" className="group rounded-2xl bg-surface p-6 ring-1 ring-slate-200/70 transition-colors hover:ring-slate-300">
-              <p className="font-semibold text-slate-900 group-hover:text-accent-strong">ASL Dictionary</p>
-              <p className="mt-1 text-sm text-slate-600">Every sign Signpost teaches, by topic.</p>
-            </Link>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Link href="/asl-alphabet" className="group rounded-2xl bg-surface p-6 ring-1 ring-slate-200/70 transition-colors hover:ring-slate-300">
               <p className="font-semibold text-slate-900 group-hover:text-accent-strong">The ASL alphabet</p>
               <p className="mt-1 text-sm text-slate-600">All 26 handshapes with a free printable chart.</p>
+            </Link>
+            <Link href="/blog/is-asl-hard-to-learn" className="group rounded-2xl bg-surface p-6 ring-1 ring-slate-200/70 transition-colors hover:ring-slate-300">
+              <p className="font-semibold text-slate-900 group-hover:text-accent-strong">Is ASL hard to learn?</p>
+              <p className="mt-1 text-sm text-slate-600">The five parts of every sign and where beginners stall.</p>
+            </Link>
+            <Link href="/blog/how-long-does-it-take-to-learn-asl" className="group rounded-2xl bg-surface p-6 ring-1 ring-slate-200/70 transition-colors hover:ring-slate-300">
+              <p className="font-semibold text-slate-900 group-hover:text-accent-strong">How long does it take?</p>
+              <p className="mt-1 text-sm text-slate-600">Realistic timelines from the alphabet to conversation.</p>
             </Link>
             <Link href="/blog/best-way-to-learn-sign-language-at-home" className="group rounded-2xl bg-surface p-6 ring-1 ring-slate-200/70 transition-colors hover:ring-slate-300">
               <p className="font-semibold text-slate-900 group-hover:text-accent-strong">Learning ASL at home</p>
