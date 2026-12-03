@@ -12,7 +12,7 @@ Secondary surfaces (hearing allies learning for a Deaf relative, K-12 schools ru
 
 ## Product Purpose
 
-Signpost is an AI-powered American Sign Language platform that watches the learner's hands through their webcam and corrects their form in real time, with under 100ms feedback. The landing page exists to do three things, in order: convince a stranger this is a real, technically credible product (not a demo-ware academic project); show them the live computer vision working, not just described; and convert them into a waitlist signup or demo session.
+Signpost is an AI-powered American Sign Language platform that watches the learner's hands through their webcam and corrects their form in real time, with under 500ms feedback. The landing page exists to do three things, in order: convince a stranger this is a real, technically credible product (not a demo-ware academic project); show them the live computer vision working, not just described; and convert them into a waitlist signup or demo session.
 
 Success is signups per visitor with high retention to the demo, not vanity traffic. The page must hold up under hard scrutiny from a YC reviewer or a developer reading the codebase, because that audience is real and currently looking.
 
@@ -20,7 +20,7 @@ Success is signups per visitor with high retention to the demo, not vanity traff
 
 Confident, technical, premium. Adult voice. Direct and specific (numbers, latencies, real claims) over emotional or aspirational. Confidence comes from showing the product working, not from adjective stacking. Closest reference: **Stripe** — soft tinted off-white surface, deep ink type, occasional gradient or visual proof used sparingly as a feature illustration, dense feature blocks that read as polished rather than cluttered, and headlines that say what the product does, not how it makes you feel.
 
-What this brand sounds like in copy: *"Computer vision watches your hands and corrects your signs in under 100ms."* What it does not sound like: *"Unleash your ASL journey,"* *"Supercharge your signing,"* or anything ending in an em-dash aphorism.
+What this brand sounds like in copy: *"Computer vision watches your hands and corrects your signs in under 500ms."* What it does not sound like: *"Unleash your ASL journey,"* *"Supercharge your signing,"* or anything ending in an em-dash aphorism.
 
 ## Anti-references
 
@@ -33,7 +33,7 @@ What this brand sounds like in copy: *"Computer vision watches your hands and co
 ## Design Principles
 
 1. **Show the product working, don't describe it.** Computer vision is the entire thesis. The hero has to make the visitor *see* the technology — a real or convincing-stylized demo frame, hand landmarks rendered live, latency surfaced as a tangible number. Stock photos of hands and screenshots-on-laptops are the lazy answer.
-2. **Latency is the brand.** "Under 100ms feedback" isn't a stat to bury in a card grid; it's the single most defensible claim on the page. Treat it as the headline-grade fact and let other elements support it.
+2. **Latency is the brand.** "Under 500ms feedback" isn't a stat to bury in a card grid; it's the single most defensible claim on the page. Treat it as the headline-grade fact and let other elements support it.
 3. **Earn the credibility, then ask.** The waitlist CTA only converts if the visitor already believes the product is real. Order the page so proof (demo, accuracy, founders, integrations) lands before the conversion ask, not after.
 4. **Expert confidence over edtech cute.** Adult voice in all copy. Specific numbers over adjectives. No "level up your ASL game." No mascots. No streak counters in the hero. The reference is a competent infrastructure product, not a course platform.
 5. **Respect the Deaf community.** ASL is a language used by real people. Avoid treating fingerspelling as a typographic flourish, avoid using sign-language imagery as background decoration, and never imply the AI replaces human ASL instructors — it supplements them. Hearing-allies-for-Deaf-family-members is a real secondary audience; copy should not erase them.

@@ -18,7 +18,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "How is Signpost different from other ASL apps?",
-    a: "Most ASL apps only show you videos to copy. Signpost uses machine-learning-powered computer vision to watch your actual hand signs and correct your form in real time, so it works like a personal ASL tutor that is available 24/7 with under 100 milliseconds of feedback delay.",
+    a: "Most ASL apps only show you videos to copy. Signpost uses machine-learning-powered computer vision to watch your actual hand signs and correct your form in real time, so it works like a personal ASL tutor that is available 24/7 with under 500 milliseconds of feedback delay.",
   },
   {
     q: "Can complete beginners use Signpost to learn sign language?",

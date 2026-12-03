@@ -51,7 +51,7 @@ export const NAV_MENUS: NavMenu[] = [
           {
             type: "icon",
             label: "Real-time Feedback Engine",
-            desc: "Corrections in under 100ms",
+            desc: "Corrections in under 500ms",
             href: "/blog/how-real-time-sign-feedback-works",
             icon: "cpu",
           },
@@ -238,7 +238,7 @@ export const NAV_MENUS: NavMenu[] = [
     ],
     feature: {
       title: "How our feedback engine works",
-      desc: "What happens between your hand and the score, all in under 100 milliseconds.",
+      desc: "What happens between your hand and the score, all in under 500 milliseconds.",
       href: "/blog/how-real-time-sign-feedback-works",
       visual: { type: "image", src: "/blog/banner.png" },
     },

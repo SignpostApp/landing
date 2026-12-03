@@ -99,7 +99,7 @@ const FAQS = [
   },
   {
     q: "Can I practice the alphabet with my webcam for free?",
-    a: "Yes. The Signpost demo runs in your browser with no account. Turn on your webcam, form a letter, and the model tells you within 100 milliseconds whether your handshape matches. Hand tracking runs on your device and no video is uploaded.",
+    a: "Yes. The Signpost demo runs in your browser with no account. Turn on your webcam, form a letter, and the model tells you within 500 milliseconds whether your handshape matches. Hand tracking runs on your device and no video is uploaded.",
   },
 ];
 
@@ -379,7 +379,7 @@ export default function AslAlphabetPage() {
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   A chart shows you what the letter should look like. It cannot tell you that your T is reading
-                  as an A. Signpost watches your hand and grades each letter in under 100 milliseconds, so you
+                  as an A. Signpost watches your hand and grades each letter in under 500 milliseconds, so you
                   fix the shape before it becomes a habit. Free, in the browser, nothing uploaded.
                 </p>
                 <a
