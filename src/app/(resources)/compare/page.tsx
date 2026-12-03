@@ -76,8 +76,8 @@ export default function ComparePage() {
             </h1>
             <p className="mt-5 text-base leading-relaxed text-slate-600 text-pretty sm:text-lg">
               Most ASL apps teach the same way: watch a video, copy it, hope you got it right. Signpost is
-              built around one thing none of them do, which is watching your hands and telling you whether
-              the sign is right. This page lays out exactly where that puts us next to{" "}
+              built around the one thing a video cannot do, which is watching your hands and telling you
+              whether the sign is right. This page lays out exactly where that puts us next to{" "}
               {OTHER_NAMES.slice(0, -1).join(", ")}, and {OTHER_NAMES[OTHER_NAMES.length - 1]}, including the
               rows where they match us or beat us.
             </p>
@@ -163,8 +163,22 @@ export default function ComparePage() {
                 The gap we care about is the one every video course shares. A video shows you the sign. It
                 cannot see your hands, so it cannot tell you that your T reads as an A or that your HELLO is
                 starting at the wrong spot. Signpost runs a computer vision model in your browser that grades
-                every sign as you make it, in under 100 milliseconds, and never uploads your video. That is
+                every sign as you make it, in under 500 milliseconds, and never uploads your video. That is
                 the difference between practicing and practicing correctly.
+              </p>
+              <p>
+                We are not the only ones checking signs through a webcam.{" "}
+                <a
+                  href="https://signs-ai.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-accent hover:text-accent-strong"
+                >
+                  NVIDIA&apos;s Signs
+                </a>
+                , built with the American Society for Deaf Children, gives real-time webcam feedback on an
+                introductory set of common signs demonstrated by a 3D avatar. We have left it out of the table
+                until we can confirm every row from its public pages.
               </p>
               <p>
                 We also want to be straightforward about what we are not. Signpost does not have live Deaf

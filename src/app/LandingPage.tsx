@@ -64,7 +64,7 @@ const STEPS = [
   {
     n: "02",
     title: "Turn on your webcam",
-    body: "Allow camera access and start signing. Our machine learning model watches every gesture and tells you within 100ms whether your hand shape, position, and motion match the target sign.",
+    body: "Allow camera access and start signing. Our machine learning model watches every gesture and tells you within 500ms whether your hand shape, position, and motion match the target sign.",
   },
   {
     n: "03",
@@ -83,6 +83,9 @@ const LMS_PLATFORMS = [
   { src: "/icons/lms/brightspace.png", alt: "D2L Brightspace", width: 800, height: 206, className: "w-[66%]" },
 ];
 
+// One source for the learner count so the stats block and the closing CTA never disagree.
+const LEARNER_COUNT = "4,000+";
+
 const STATS = [
   {
     label: "Feedback speed",
@@ -98,7 +101,7 @@ const STATS = [
   },
   {
     label: "Learners",
-    value: "4,000+",
+    value: LEARNER_COUNT,
     detail: "have already started signing",
   },
   {
@@ -197,9 +200,9 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
                   <div data-hero-chip className="absolute -left-3 sm:-left-6 lg:-left-10 top-[22%] hidden sm:flex items-center gap-2.5 rounded-xl bg-surface border border-slate-200 px-3.5 py-2.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)]">
                     <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
                     <div className="leading-tight">
-                      <div className="text-[0.7rem] text-slate-500">Hand tracking</div>
+                      <div className="text-[0.7rem] text-slate-500">Sign feedback</div>
                       <div className="text-sm font-semibold tabular-nums text-slate-900">
-                        ~80&nbsp;ms <span className="text-slate-500 font-medium">live</span>
+                        &lt;500&nbsp;ms <span className="text-slate-500 font-medium">live</span>
                       </div>
                     </div>
                   </div>
@@ -326,7 +329,7 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
                 How Signpost compares to other ASL apps.
               </h2>
               <p className="mt-5 text-slate-600 leading-relaxed text-base sm:text-lg text-pretty">
-                Every other app shows you a video and hopes you copy it correctly. Signpost is the only one that watches your hands and grades the sign. Here is where that leaves us, including the rows where others match us.
+                Most ASL apps show you a video and hope you copy it correctly. Signpost watches your hands and grades every sign you make, free, in your browser. Here is where that leaves us, including the rows where others match us.
               </p>
             </div>
 
@@ -603,7 +606,7 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
               </button>
             </div>
             <p className="mt-8 text-sm text-slate-500">
-              5,000+ users have already started signing, why not you?
+              {LEARNER_COUNT} learners have already started signing. Why not you?
             </p>
           </div>
         </section>
