@@ -114,13 +114,13 @@ export const POSTS: Post[] = [
     category: "Under the Hood",
     tint: "blue",
     date: "2026-09-06",
-    updated: "2026-10-05",
+    updated: "2026-12-03",
     imageAlt:
       "Hand landmark tracking overlaid on a webcam view of a person signing in American Sign Language.",
     body: [
       {
         type: "p",
-        text: "The core claim behind Signpost is simple to state and harder to build: you sign, and within about a tenth of a second you know whether you got it right. This post walks through what happens in that tenth of a second.",
+        text: "The core claim behind Signpost is simple to state and harder to build: you sign, and within half a second you know whether you got it right. This post walks through what happens in that half second.",
       },
       { type: "h2", text: "From webcam frame to hand landmarks" },
       {
@@ -135,7 +135,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "Why latency is the whole game" },
       {
         type: "p",
-        text: "Feedback that arrives a second late is not feedback, it is a grade. To correct a motor skill, the signal has to land while you can still feel what your hand was doing. That is the reason the entire pipeline runs locally instead of round-tripping to a server, and it is the reason the target is under 100 milliseconds rather than under a second.",
+        text: "Feedback that arrives a second late is not feedback, it is a grade. To correct a motor skill, the signal has to land while you can still feel what your hand was doing. That is the reason the entire pipeline runs locally instead of round-tripping to a server, and it is the reason the target is under 500 milliseconds, so the result lands while you are still holding the sign.",
       },
       { type: "h2", text: "What we store, and what we do not" },
       {

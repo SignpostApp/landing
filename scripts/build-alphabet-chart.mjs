@@ -100,7 +100,7 @@ function buildChart() {
     <text x="${noteX + 34}" y="${noteY + 64}" font-family="${FONT}" font-size="34" font-weight="600" fill="${INK}" letter-spacing="-0.02em">Practice with feedback</text>
     <text x="${noteX + 34}" y="${noteY + 112}" font-family="${FONT}" font-size="26" fill="${MUTED}">Signpost watches your hand through your webcam</text>
     <text x="${noteX + 34}" y="${noteY + 150}" font-family="${FONT}" font-size="26" fill="${MUTED}">and tells you whether each letter is right, in under</text>
-    <text x="${noteX + 34}" y="${noteY + 188}" font-family="${FONT}" font-size="26" fill="${MUTED}">100 milliseconds. Free, in the browser, no account.</text>
+    <text x="${noteX + 34}" y="${noteY + 188}" font-family="${FONT}" font-size="26" fill="${MUTED}">500 milliseconds. Free, in the browser, no account.</text>
     <text x="${noteX + 34}" y="${noteY + cellHeight - 36}" font-family="${FONT}" font-size="28" font-weight="600" fill="${ACCENT}">demo.signpostasl.com</text>
   </g>
   <text x="${MARGIN}" y="${HEIGHT - 66}" font-family="${FONT}" font-size="22" fill="${MUTED}">${escapeXml(

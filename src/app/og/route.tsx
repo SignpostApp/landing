@@ -128,7 +128,7 @@ export async function GET(request: Request) {
               }}
             />
             <span style={{ fontSize: 22, fontWeight: 600, color: "#0f172a" }}>
-              Under 100ms feedback
+              Under 500ms feedback
             </span>
           </div>
         </div>

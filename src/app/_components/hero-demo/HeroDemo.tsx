@@ -323,9 +323,9 @@ export default function HeroDemo() {
           <div ref={chipARef} className="hero-demo__chip hero-demo__chip--a">
             <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
             <div className="leading-tight">
-              <div className="text-[0.7rem] text-slate-500">Hand tracking</div>
+              <div className="text-[0.7rem] text-slate-500">Sign feedback</div>
               <div className="text-sm font-semibold tabular-nums text-slate-900">
-                ~80&nbsp;ms <span className="font-medium text-slate-500">live</span>
+                &lt;500&nbsp;ms <span className="font-medium text-slate-500">live</span>
               </div>
             </div>
           </div>

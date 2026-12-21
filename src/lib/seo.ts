@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://signpostasl.com";
 export const SITE_NAME = "Signpost";
-export const SITE_TITLE = "Learn ASL Online for Free with Real-Time Feedback";
+export const SITE_TITLE = "Free ASL App That Checks Your Signs in Real Time";
 export const SITE_DESCRIPTION =
   "Learn American Sign Language at home with free machine learning lessons that watch your hands through your webcam and correct your signs in real time. No sign-up to try.";
 
