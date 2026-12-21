@@ -325,7 +325,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "The twenty-six handshapes, and the two that move" },
       {
         type: "p",
-        text: "The manual alphabet is twenty-six handshapes, one per letter. Twenty-four of them are static, meaning the hand holds a single shape and does not travel. The two exceptions are J and Z, which both require movement: J traces the curve of the letter and Z draws it in the air. That small detail trips up more people than you would think, because it is the first sign that ASL is built on motion as much as on shape.",
+        text: "The manual alphabet is twenty-six handshapes, one per letter, and the [ASL alphabet guide](/asl-alphabet) shows each one with an illustration and a free printable chart. Twenty-four of them are static, meaning the hand holds a single shape and does not travel. The two exceptions are J and Z, which both require movement: J traces the curve of the letter and Z draws it in the air. That small detail trips up more people than you would think, because it is the first sign that ASL is built on motion as much as on shape.",
       },
       {
         type: "p",

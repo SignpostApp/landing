@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { preload } from "react-dom";
 
 import Breadcrumbs from "@/app/_components/Breadcrumbs";
 import SignVideo from "@/app/_components/SignVideo";
@@ -100,6 +101,11 @@ export default async function SignPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const sign = getSignBySlug(slug);
   if (!sign) notFound();
+  // /sign/HELLO and friends resolve to the same sign, so send them to the one canonical URL.
+  if (slug !== sign.slug) permanentRedirect(signPath(sign));
+  // The clip's thumbnail is the largest thing above the fold, and it lives on another origin, so
+  // hint it from the head instead of waiting for the parser to reach the player.
+  if (sign.video) preload(youTubeThumbnail(sign.video), { as: "image", fetchPriority: "high" });
 
   const url = `${SITE_URL}${signPath(sign)}`;
   const name = signDisplayName(sign);

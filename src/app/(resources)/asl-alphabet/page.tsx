@@ -6,7 +6,9 @@ import { DEMO_URL } from "@/app/_components/navData";
 import { SITE_URL, ogImage, pageMetadata } from "@/lib/seo";
 import { getCategoryBySlug, signPath, type Sign } from "@/lib/signs";
 
-const TITLE = "ASL Alphabet: All 26 Handshapes and a Free Printable Chart";
+// "Sign language alphabet" is searched more than "ASL alphabet" (about 165k vs 110k a month in the
+// US), so the title leads with it and the H1 carries the ASL phrasing.
+const TITLE = "Sign Language Alphabet (ASL): Free Printable A to Z Chart";
 const DESCRIPTION =
   "Every letter of the American Sign Language alphabet with an illustration, the two letters that move, the pairs beginners mix up, a free chart, and webcam practice.";
 
