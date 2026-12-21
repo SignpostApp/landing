@@ -11,7 +11,6 @@ import {
   bezier,
   clamp,
   cubicPt,
-  easeInCubic,
   easeOutBack,
   easeOutCubic,
   lerp,
@@ -267,10 +266,8 @@ function camera(t: number, v: View): Cam {
   const L1 = cover(fit({ x: 262, y: 176, w: 830, h: 520 }, v, 0.03), v);
   const r = rowWin(S1);
   const L2 = cover(fit({ x: 270, y: r.y - 62, w: 480, h: 190 }, v, 0.04), v);
-  const L3 = cover(fit({ x: 284, y: r.y - 30, w: 440, h: 250 }, v, 0.04), v);
   const btnWin = { x: btnDoc.x, y: btnDoc.y - S1 };
-  const L4 = cover(fit({ x: btnWin.x - 125, y: btnWin.y - 52, w: 250, h: 104 }, v, 0.04), v);
-  const L5: Cam = { x: btnWin.x, y: btnWin.y, z: L4.z * 1.9 };
+  const L3 = cover(fit({ x: btnWin.x - 125, y: btnWin.y - 52, w: 250, h: 104 }, v, 0.04), v);
   const card = LS.loadCard;
   const M0: Shot = (tt) => {
     const c = fit({ x: card.x - 22, y: card.y - 18, w: card.w + 44, h: card.h + 36 }, v, 0.05);
@@ -305,10 +302,10 @@ function camera(t: number, v: View): Cam {
   const moves: { t0: number; t1: number; to: Shot; ease: (u: number) => number }[] = [
     { t0: 0.04, t1: 1.24, to: still(L1), ease: EASE.glide },
     { t0: 0.96, t1: 1.72, to: still(L2), ease: EASE.arrive },
-    { t0: 1.86, t1: 2.4, to: still(L3), ease: EASE.move },
-    { t0: 2.36, t1: 2.74, to: still(L4), ease: EASE.move },
-    { t0: 2.7, t1: 3.02, to: still(L5), ease: easeInCubic },
-    { t0: 2.92, t1: 3.44, to: M0, ease: EASE.arrive },
+    // One push from the opened row onto Start that settles before the click.
+    // Then a single pull back to the loading card, with no second zoom in between.
+    { t0: 1.9, t1: 2.66, to: still(L3), ease: EASE.glide },
+    { t0: 2.78, t1: 3.38, to: M0, ease: EASE.scroll },
     { t0: 4.18, t1: 4.62, to: still(M1), ease: EASE.move },
     { t0: 4.74, t1: 5.26, to: still(U0), ease: EASE.arrive },
     { t0: 5.4, t1: 5.98, to: W, ease: EASE.move },
