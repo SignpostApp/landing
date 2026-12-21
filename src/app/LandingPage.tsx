@@ -12,6 +12,7 @@ import { DEMO_URL } from "./_components/navData";
 import type { Post } from "./blog/posts";
 import { useLandingAnimations } from "./useLandingAnimations";
 import CompareTable from "./_components/CompareTable";
+import HeroDemo from "./_components/hero-demo/HeroDemo";
 import { COMPARE_CHECKED_LABEL, homepageFeatures } from "@/data/compare";
 
 type LatestPost = Pick<Post, "slug" | "title" | "category" | "date"> & {
@@ -120,7 +121,7 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
       <noscript
         dangerouslySetInnerHTML={{
           __html:
-            "<style>[data-hero-heading],[data-hero-item],[data-hero-visual],[data-hero-chip],[data-reveal],[data-reveal-group] > *{opacity:1 !important}</style>",
+            "<style>[data-hero-heading],[data-hero-item],[data-hero-visual],[data-reveal],[data-reveal-group] > *{opacity:1 !important}</style>",
         }}
       />
 
@@ -128,33 +129,20 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
 
       <main>
         {/* ═══ HERO ═══ */}
-        <section data-hero className="relative overflow-hidden" aria-label="Learn ASL online with Signpost">
-          {/* Single, restrained top wash — no floating orbs */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-[520px] -z-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(37,99,235,0.05) 0%, rgba(37,99,235,0) 100%)",
-            }}
-            aria-hidden="true"
-          />
+        {/* Full-viewport bento: copy on the left, a live product demo built from
+            real Signpost captures on the right (falls back to the phone). */}
+        <section data-hero className="hero-bento" aria-label="Learn ASL online with Signpost">
+          <div className="hero-bento__grid">
+            <div className="hero-bento__text">
+              <h1 data-hero-heading className="text-[2.4rem] sm:text-5xl lg:text-[2.9rem] xl:text-[3.3rem] 2xl:text-[3.7rem] font-semibold tracking-[-0.035em] leading-[1.04] text-slate-900 text-balance max-w-[15ch]">
+                Learn ASL with real-time feedback <span className="text-slate-500">on every sign.</span>
+              </h1>
 
-          <div className="relative max-w-[1400px] mx-auto px-6 lg:px-10 pt-10 sm:pt-16 lg:pt-24 pb-20 sm:pb-28">
-            <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-20 items-center">
-              {/* LEFT: text content */}
-              <div className="flex flex-col items-start text-left">
-                {/* Launching badge */}
+              <p data-hero-item className="text-base xl:text-lg text-slate-600 max-w-[34rem] leading-relaxed mt-6 mb-9 text-pretty">
+                Signpost watches your hands through your webcam and gives you information on what you are actually signing. Our product works fully in your browser, and gives you ASL learning for free, forever.
+              </p>
 
-                {/* Headline (visible H1 for SEO) */}
-                <h1 data-hero-heading className="text-[2.5rem] sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-semibold tracking-[-0.035em] leading-[1.04] text-slate-900 text-balance max-w-[18ch]">
-                  Learn ASL with real-time feedback on every sign.
-                </h1>
-
-                <p data-hero-item className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed mt-6 mb-9 text-pretty">
-                  Signpost watches your hands through your webcam and gives you information on what you are actually signing. Our product works fully in your browser, and gives you ASL learning for free, forever.
-                </p>
-
-                {/* Primary CTA */}
+              <div className="flex flex-col items-start">
                 <a
                   data-hero-item
                   href={DEMO_URL}
@@ -166,7 +154,6 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
                   <span aria-hidden className="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
                 </a>
 
-                {/* Secondary text link */}
                 <button
                   data-hero-item
                   onClick={() => setWaitlistOpen(true)}
@@ -175,50 +162,10 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
                   or join the waitlist for the full app
                 </button>
               </div>
+            </div>
 
-              {/* RIGHT: phone-as-centerpiece — the actual product UI as the hero artifact,
-                  with a floating live-tracking chip to signal that the machine learning model is watching. */}
-              <div className="relative w-full flex justify-center lg:justify-end">
-                <div data-hero-visual className="relative w-full max-w-[400px] lg:max-w-[440px]">
-                  {/* The actual app UI */}
-                  <Image
-                    data-hero-parallax
-                    src="/demo-ss.png"
-                    alt="Signpost mobile app showing the ASL alphabet curriculum and lesson progress"
-                    width={1857}
-                    height={3096}
-                    sizes="(max-width: 1024px) 400px, 440px"
-                    priority
-                    className="relative w-full h-auto drop-shadow-[0_30px_60px_rgba(15,23,42,0.18)]"
-                  />
-
-                  {/* Floating activity chip: anchors the latency / live-tracking claim
-                      next to the product so the visitor reads the visual as alive. */}
-                  <div data-hero-chip className="absolute -left-3 sm:-left-6 lg:-left-10 top-[22%] hidden sm:flex items-center gap-2.5 rounded-xl bg-surface border border-slate-200 px-3.5 py-2.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)]">
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" />
-                    <div className="leading-tight">
-                      <div className="text-[0.7rem] text-slate-500">Hand tracking</div>
-                      <div className="text-sm font-semibold tabular-nums text-slate-900">
-                        ~80&nbsp;ms <span className="text-slate-500 font-medium">live</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Floating confidence chip: secondary social-proof signal on the
-                      opposite side, suggesting accuracy without an unfalsifiable %. */}
-                  <div data-hero-chip className="absolute -right-3 sm:-right-6 lg:-right-10 bottom-[18%] hidden md:flex items-center gap-2.5 rounded-xl bg-surface border border-slate-200 px-3.5 py-2.5 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)]">
-                    <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100">
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                        <path d="M2.5 7.5L5.5 10.5L11.5 4" stroke="#059669" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </div>
-                    <div className="leading-tight">
-                      <div className="text-[0.7rem] text-slate-500">Sign detected</div>
-                      <div className="text-sm font-semibold text-slate-900">Letter A</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div data-hero-visual className="hero-bento__demo">
+              <HeroDemo />
             </div>
           </div>
         </section>
