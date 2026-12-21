@@ -9,7 +9,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const ANIMATED_SELECTOR =
-  "[data-hero-heading], [data-hero-item], [data-hero-visual], [data-hero-chip], [data-reveal], [data-reveal-group] > *";
+  "[data-hero-heading], [data-hero-item], [data-hero-visual], [data-reveal], [data-reveal-group] > *";
 
 export function useLandingAnimations(root: RefObject<HTMLElement | null>) {
   useIsomorphicLayoutEffect(() => {
@@ -73,41 +73,7 @@ export function useLandingAnimations(root: RefObject<HTMLElement | null>) {
             { y: 34, opacity: 0, scale: 0.985 },
             { y: 0, opacity: 1, scale: 1, duration: 1.15 },
             0.1
-          )
-          .fromTo(
-            "[data-hero-chip]",
-            { y: 12, opacity: 0, scale: 0.96 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.7, stagger: 0.14 },
-            0.7
           );
-
-        gsap.utils
-          .toArray<HTMLElement>("[data-hero-chip]")
-          .forEach((chip, i) => {
-            gsap.to(chip, {
-              y: i % 2 === 0 ? -6 : 6,
-              duration: 3.4 + i * 0.5,
-              ease: "sine.inOut",
-              repeat: -1,
-              yoyo: true,
-              delay: 1.8,
-            });
-          });
-
-        const hero = scope.querySelector<HTMLElement>("[data-hero]");
-
-        if (hero) {
-          gsap.to("[data-hero-parallax]", {
-            yPercent: -7,
-            ease: "none",
-            scrollTrigger: {
-              trigger: hero,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.5,
-            },
-          });
-        }
 
         gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((node) => {
           gsap.fromTo(
