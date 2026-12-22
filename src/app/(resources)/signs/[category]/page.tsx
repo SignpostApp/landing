@@ -56,7 +56,9 @@ export async function generateMetadata({
 
   const { category, signs } = group;
   const examples = signs.slice(0, 3).map(signDisplayName);
-  const title = `${category.name} in ASL: How to Sign ${formatList(signs.length > 3 ? [...examples, "More"] : examples)}`;
+  const title =
+    category.title ??
+    `${category.name} in ASL: How to Sign ${formatList(signs.length > 3 ? [...examples, "More"] : examples)}`;
   const description = `${signs.length} ${category.plural} in American Sign Language, with ${formatList(coverage(signs).parts)}.`;
 
   return pageMetadata({
@@ -72,6 +74,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const group = getCategoryBySlug(slug);
   if (group?.category.slug === "alphabet") permanentRedirect("/asl-alphabet");
   if (!group) notFound();
+  if (slug !== group.category.slug) permanentRedirect(categoryPath(group.category));
 
   const { category, signs } = group;
   const url = `${SITE_URL}${categoryPath(category)}`;

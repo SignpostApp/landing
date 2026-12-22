@@ -133,18 +133,30 @@ export function getCategoryBySlug(slug: string): CategoryWithSigns | null {
   return signs.length > 0 ? { category, signs } : null;
 }
 
+/** The items of `list` from index `start` onward, wrapping around to the beginning. */
+function rotate<T>(list: T[], start: number): T[] {
+  if (list.length === 0) return list;
+  const at = ((start % list.length) + list.length) % list.length;
+  return [...list.slice(at), ...list.slice(0, at)];
+}
+
 export function getRelatedSigns(sign: Sign, limit = 8): Sign[] {
-  const sameCategory = ALL_SIGNS.filter(
-    (candidate) => candidate.slug !== sign.slug && candidate.category.slug === sign.category.slug,
-  );
+  // Start just after this sign and wrap around, so every sign in a topic is linked from the same
+  // number of siblings. Taking the first `limit` alphabetically sent all of a topic's links to the
+  // same few pages and left the rest (YES, SORRY, MOTHER, letters J to Z) linked only from hubs.
+  const topic = ALL_SIGNS.filter((candidate) => candidate.category.slug === sign.category.slug);
+  const at = topic.findIndex((candidate) => candidate.slug === sign.slug);
+  const sameCategory = rotate(topic, at + 1).filter((candidate) => candidate.slug !== sign.slug);
   if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
-  const filler = ALL_SIGNS.filter(
-    (candidate) =>
-      candidate.slug !== sign.slug &&
-      candidate.category.slug !== sign.category.slug &&
-      candidate.kind === "gesture",
-  );
-  return [...sameCategory, ...filler].slice(0, limit);
+  // Small topics fill up from the topics that follow them in the curriculum (greetings lead into
+  // question words), each sign starting further along so siblings don't all link the same pages.
+  const need = limit - sameCategory.length;
+  const following = rotate(CATEGORIES, (CATEGORY_RANK.get(sign.category.name) ?? 0) + 1)
+    .filter((category) => category.slug !== sign.category.slug)
+    .flatMap((category) =>
+      ALL_SIGNS.filter((candidate) => candidate.category.slug === category.slug && candidate.kind === "gesture"),
+    );
+  return [...sameCategory, ...rotate(following, at * need).slice(0, need)];
 }
 
 export function signPath(sign: Pick<Sign, "slug">): string {
@@ -159,10 +171,22 @@ export function demoSignUrl(sign: Pick<Sign, "slug">): string {
   return `${DEMO_URL}/dictionary/${sign.slug}`;
 }
 
+// The everyday word people type into search when it differs from the dictionary headword.
+const SEARCH_TERMS: Record<string, string> = {
+  mother: "Mom (Mother)",
+  father: "Dad (Father)",
+  grandmother: "Grandma (Grandmother)",
+  grandfather: "Grandpa (Grandfather)",
+};
+
+// Titles lead with "X in Sign Language", the phrasing most searches use, and keep "ASL" for the
+// rest. The H1 (signHeading) still reads "How to sign X in ASL", so the page covers both forms.
 export function signTitle(sign: Sign): string {
-  if (sign.kind === "letter") return `How to Sign the Letter ${sign.label} in ASL`;
-  if (sign.kind === "number") return `How to Sign the Number ${sign.label} in ASL`;
-  return `How to Sign "${sign.term}" in ASL`;
+  if (sign.kind === "letter") return `Letter ${sign.label} in Sign Language (ASL): How to Sign It`;
+  if (sign.kind === "number") return `Number ${sign.label} in Sign Language (ASL): How to Sign It`;
+  const base = `${SEARCH_TERMS[sign.slug] ?? sign.term} in Sign Language (ASL)`;
+  // Past ~34 characters the suffix would push the title out of the space a result shows.
+  return base.length <= 34 ? `${base}: ${sign.video ? "Video and Steps" : "How to Sign It"}` : base;
 }
 
 export function signHeading(sign: Sign): string {
