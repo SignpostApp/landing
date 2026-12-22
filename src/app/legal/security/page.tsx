@@ -28,8 +28,8 @@ const PROTECTIONS = [
     desc: "Classes, assignments, and admin tools check who you are and what you're allowed to see on the server, on every request.",
   },
   {
-    title: "Rate limits and bot checks",
-    desc: "Sign-ups, bug reports, settings changes, and model downloads are rate-limited. The waitlist form also has a hidden bot trap and rejects stale or replayed submissions.",
+    title: "Rate limits",
+    desc: "Bug reports, class joins, settings changes, and model downloads are rate-limited.",
   },
   {
     title: "Encrypted model delivery",
@@ -48,7 +48,7 @@ const PROTECTIONS = [
 export default function SecurityPage() {
   return (
     <article className="legal-page">
-      <LegalHeader eyebrow="Security" title="Security at Signpost">
+      <LegalHeader eyebrow="Security" title="Security at Signpost" updated="December 22, 2026">
         Signpost needs your camera to work, so we built it to keep video on
         your device. This page explains that design, how we protect the rest
         of your data, and how to report a security problem.

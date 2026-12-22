@@ -6,13 +6,13 @@ brand
 
 ## Users
 
-Self-taught adult and older-teen ASL learners. They're studying at home with no teacher in the room, on a laptop or phone, in stolen 10–30 minute sessions. They've usually tried at least one of Lingvano, ASL Bloom, or YouTube playlists and bounced because nothing tells them whether their hands are actually right. They land on signpostasl.com because someone mentioned it, they searched "best free ASL app," or they came from a YC / press mention. The job they're trying to get done in the next 60 seconds: decide whether this is serious enough to be worth their time, then start the demo or join the waitlist.
+Self-taught adult and older-teen ASL learners. They're studying at home with no teacher in the room, on a laptop or phone, in stolen 10–30 minute sessions. They've usually tried at least one of Lingvano, ASL Bloom, or YouTube playlists and bounced because nothing tells them whether their hands are actually right. They land on signpostasl.com because someone mentioned it, they searched "best free ASL app," or they came from a YC / press mention. The job they're trying to get done in the next 60 seconds: decide whether this is serious enough to be worth their time, then start the demo.
 
 Secondary surfaces (hearing allies learning for a Deaf relative, K-12 schools running pilots, investors/press) get acknowledged in copy but the visual hierarchy is tuned to the consumer learner.
 
 ## Product Purpose
 
-Signpost is an AI-powered American Sign Language platform that watches the learner's hands through their webcam and corrects their form in real time, with under 500ms feedback. The landing page exists to do three things, in order: convince a stranger this is a real, technically credible product (not a demo-ware academic project); show them the live computer vision working, not just described; and convert them into a waitlist signup or demo session.
+Signpost is an AI-powered American Sign Language platform that watches the learner's hands through their webcam and corrects their form in real time, with under 500ms feedback. The landing page exists to do three things, in order: convince a stranger this is a real, technically credible product (not a demo-ware academic project); show them the live computer vision working, not just described; and get them to open the product.
 
 Success is signups per visitor with high retention to the demo, not vanity traffic. The page must hold up under hard scrutiny from a YC reviewer or a developer reading the codebase, because that audience is real and currently looking.
 
@@ -34,7 +34,7 @@ What this brand sounds like in copy: *"Computer vision watches your hands and co
 
 1. **Show the product working, don't describe it.** Computer vision is the entire thesis. The hero has to make the visitor *see* the technology — a real or convincing-stylized demo frame, hand landmarks rendered live, latency surfaced as a tangible number. Stock photos of hands and screenshots-on-laptops are the lazy answer.
 2. **Latency is the brand.** "Under 500ms feedback" isn't a stat to bury in a card grid; it's the single most defensible claim on the page. Treat it as the headline-grade fact and let other elements support it.
-3. **Earn the credibility, then ask.** The waitlist CTA only converts if the visitor already believes the product is real. Order the page so proof (demo, accuracy, founders, integrations) lands before the conversion ask, not after.
+3. **Earn the credibility, then ask.** The "Try our product" CTA only converts if the visitor already believes the product is real. Order the page so proof (demo, accuracy, founders, integrations) lands before the conversion ask, not after.
 4. **Expert confidence over edtech cute.** Adult voice in all copy. Specific numbers over adjectives. No "level up your ASL game." No mascots. No streak counters in the hero. The reference is a competent infrastructure product, not a course platform.
 5. **Respect the Deaf community.** ASL is a language used by real people. Avoid treating fingerspelling as a typographic flourish, avoid using sign-language imagery as background decoration, and never imply the AI replaces human ASL instructors — it supplements them. Hearing-allies-for-Deaf-family-members is a real secondary audience; copy should not erase them.
 
@@ -45,6 +45,6 @@ WCAG 2.2 AA across the landing surface. Specifically:
 - Body text ≥4.5:1 against its background; large text ≥3:1. No light-gray-on-tinted-white body copy.
 - Visible, on-brand focus rings on every interactive element. Never `outline: none` without an alternative.
 - Real `prefers-reduced-motion` alternatives for every GSAP scroll reveal and any decorative animation — typically crossfade or instant transition. Critical because motion-sensitive users do reach this page.
-- Semantic markup: real headings in order, real `<button>` and `<a>` elements, real form labels on the waitlist modal.
+- Semantic markup: real headings in order, real `<button>` and `<a>` elements.
 - If video assets are added later (founder video, product demo reel), they ship with captions. Non-negotiable for an ASL product.
-- Keyboard navigation works for every interactive surface, including the FAQ accordion, the waitlist modal, and the LMS carousel.
+- Keyboard navigation works for every interactive surface, including the FAQ accordion and the LMS carousel.

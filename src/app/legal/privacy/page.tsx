@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <article className="legal-page">
-      <LegalHeader title="Privacy Policy" />
+      <LegalHeader title="Privacy Policy" updated="December 22, 2026" />
 
       <section className="legal-section">
         <p className="legal-body">
@@ -169,9 +169,10 @@ export default function PrivacyPolicyPage() {
         <h3 className="legal-subheading">Things you send us</h3>
         <p className="legal-body">
           Bug reports (your message, plus your email address if you&rsquo;re
-          signed in), emails you send us, and waitlist signups. When you join
-          the waitlist we save your email address and how you found us, such as
-          a campaign tag in the link you followed or the site that sent you.
+          signed in) and emails you send us. If you joined our waitlist before
+          it closed, we also have the email address you gave us and how you
+          found us, such as a campaign tag in the link you followed or the site
+          that sent you.
         </p>
 
         <h3 className="legal-subheading">Usage and device information</h3>
@@ -220,8 +221,8 @@ export default function PrivacyPolicyPage() {
           <li>To see how Signpost is used and decide what to fix or build next.</li>
           <li>
             To contact you about your account, payments, and anything you&rsquo;ve
-            asked us about. If you joined the waitlist, we&rsquo;ll email you
-            about launch and access.
+            asked us about. If you joined our waitlist before it closed,
+            we&rsquo;ll email you about launch and access.
           </li>
           <li>To meet legal obligations, like keeping payment records for taxes.</li>
         </ul>
@@ -332,7 +333,7 @@ export default function PrivacyPolicyPage() {
               "Until the issue is handled and we no longer need them.",
             ],
             [
-              "Waitlist",
+              "Waitlist signups from before it closed",
               "Until we no longer need it for launch, or until you ask us to remove you.",
             ],
             [

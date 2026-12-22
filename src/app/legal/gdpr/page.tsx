@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 export default function GDPRPage() {
   return (
     <article className="legal-page">
-      <LegalHeader title="GDPR Notice" />
+      <LegalHeader title="GDPR Notice" updated="December 22, 2026" />
 
       <section className="legal-section">
         <p className="legal-body">
@@ -68,7 +68,7 @@ export default function GDPRPage() {
               "Sending scores to your school's LMS and handling rosters for teachers",
               "Done for the school, which decides the lawful basis",
             ],
-            ["Emailing you about launch if you joined the waitlist", "Consent, Art. 6(1)(a)"],
+            ["Emailing you about launch if you joined our waitlist before it closed", "Consent, Art. 6(1)(a)"],
             [
               "Keeping Signpost secure, preventing abuse, and rate-limiting requests",
               "Legitimate interests, Art. 6(1)(f)",
