@@ -3,7 +3,6 @@ import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script";
 import localFont from "next/font/local";
 
-import AttributionCapture from "./AttributionCapture";
 import { THEME_INIT_SCRIPT } from "./_components/theme";
 import {
   DEFAULT_OG_IMAGE,
@@ -222,7 +221,6 @@ export default function RootLayout({
             gtag('config', 'G-7DW69BDLXM');
           `}
         </Script>
-        <AttributionCapture />
         {children}
         <Analytics />
       </body>

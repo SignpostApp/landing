@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FAQS } from "./_components/faqData";
-import WhiteWaitlistModal from "./WhiteWaitlistModal";
 import SiteHeader from "./_components/SiteHeader";
 import SiteFooter from "./_components/SiteFooter";
 import { DEMO_URL } from "./_components/navData";
@@ -113,7 +112,6 @@ const STATS = [
 ];
 
 export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[] }) {
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const pageRef = useRef<HTMLDivElement | null>(null);
 
@@ -156,14 +154,6 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
                   Try our product
                   <span aria-hidden className="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
                 </a>
-
-                <button
-                  data-hero-item
-                  onClick={() => setWaitlistOpen(true)}
-                  className="mt-4 text-sm text-slate-500 hover:text-slate-900 transition-colors cursor-pointer underline-offset-4 hover:underline"
-                >
-                  or join the waitlist for the full app
-                </button>
               </div>
             </div>
 
@@ -535,23 +525,15 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
             <p className="text-base sm:text-lg text-slate-600 max-w-xl mx-auto mb-10 leading-relaxed text-pretty">
               Open our product, turn on your webcam, and start learning. Our in-house machine learning model will tell you exactly what you are signing. No sign-up, no download, no credit cards.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-              <a
-                href={DEMO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-6 py-3.5 text-sm font-semibold transition-colors duration-150"
-              >
-                Try our product
-                <span aria-hidden className="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
-              </a>
-              <button
-                onClick={() => setWaitlistOpen(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-surface text-slate-900 border border-slate-200 px-6 py-3.5 text-sm font-semibold transition-colors hover:border-slate-300 hover:bg-slate-50 cursor-pointer"
-              >
-                Join the waitlist
-              </button>
-            </div>
+            <a
+              href={DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-6 py-3.5 text-sm font-semibold transition-colors duration-150"
+            >
+              Try our product
+              <span aria-hidden className="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+            </a>
             <p className="mt-8 text-sm text-slate-500">
               {LEARNER_COUNT} learners have already started signing. Why not you?
             </p>
@@ -560,8 +542,6 @@ export default function LandingPage({ latestPosts }: { latestPosts: LatestPost[]
 
         <SiteFooter />
       </main>
-
-      <WhiteWaitlistModal open={waitlistOpen} onClose={() => setWaitlistOpen(false)} />
     </div>
   );
 }

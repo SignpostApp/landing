@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import WhiteWaitlistModal from "../WhiteWaitlistModal";
 import { NavIcon } from "./navIcons";
 import ThemeToggle from "./ThemeToggle";
 import {
@@ -273,7 +272,6 @@ export default function SiteHeader({
   const [shown, setShown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobilePanel, setMobilePanel] = useState<string | null>(null);
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -699,17 +697,6 @@ export default function SiteHeader({
             <div className="ml-auto flex items-center gap-2">
               <ThemeToggle />
               <div className="nav-actions" data-hidden={mobileOpen ? "true" : "false"}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeMenu();
-                    setWaitlistOpen(true);
-                  }}
-                  className="nav-ghost hidden sm:inline-flex"
-                >
-                  Join waitlist
-                </button>
-
                 <a
                   href={DEMO_URL}
                   target="_blank"
@@ -851,16 +838,6 @@ export default function SiteHeader({
           </nav>
 
           <div className="msheet-actions">
-            <button
-              type="button"
-              className="msheet-btn msheet-btn-dark"
-              onClick={() => {
-                closeMobile();
-                setWaitlistOpen(true);
-              }}
-            >
-              Join waitlist
-            </button>
             <a
               href={DEMO_URL}
               target="_blank"
@@ -873,8 +850,6 @@ export default function SiteHeader({
           </div>
         </div>
       </header>
-
-      <WhiteWaitlistModal open={waitlistOpen} onClose={() => setWaitlistOpen(false)} />
     </>
   );
 }

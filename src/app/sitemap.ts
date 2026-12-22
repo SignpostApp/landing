@@ -5,8 +5,15 @@ import { COMPARE_CHECKED_ON } from "@/data/compare";
 import { SITE_URL } from "@/lib/seo";
 import { categoryPath, getCategoriesWithSigns, getIndexableSigns, signPath } from "@/lib/signs";
 
-const LEGAL_PAGES = ["privacy", "terms", "cookies", "gdpr", "security", "subprocessors"];
-const LEGAL_UPDATED = new Date("2026-10-05");
+const TRUST_UPDATED = "2026-10-05";
+const LEGAL_PAGES = {
+  privacy: "2026-12-22",
+  terms: "2026-10-05",
+  cookies: "2026-12-22",
+  gdpr: "2026-12-22",
+  security: "2026-12-22",
+  subprocessors: "2026-10-05",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -36,10 +43,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: new Date(post.updated ?? post.date),
     })),
-    { url: `${SITE_URL}/trust`, lastModified: LEGAL_UPDATED },
-    ...LEGAL_PAGES.map((slug) => ({
+    { url: `${SITE_URL}/trust`, lastModified: new Date(TRUST_UPDATED) },
+    ...Object.entries(LEGAL_PAGES).map(([slug, updated]) => ({
       url: `${SITE_URL}/legal/${slug}`,
-      lastModified: LEGAL_UPDATED,
+      lastModified: new Date(updated),
     })),
   ];
 }

@@ -19,7 +19,7 @@ function Key({ children }: { children: string }) {
 export default function CookiePolicyPage() {
   return (
     <article className="legal-page">
-      <LegalHeader title="Cookie Policy" />
+      <LegalHeader title="Cookie Policy" updated="December 22, 2026" />
 
       <section className="legal-section">
         <p className="legal-body">
@@ -130,12 +130,6 @@ export default function CookiePolicyPage() {
               "PostHog, on both sites",
               "Keeps a random visitor ID so we can see how people move through the site and app. After you sign in, it's linked to your account ID. PostHog also keeps a copy in local storage and a little in session storage.",
               "1 year",
-            ],
-            [
-              <Key key="attr">sp_attr</Key>,
-              "signpostasl.com (session storage)",
-              "Remembers how you arrived, such as a campaign tag or the site that linked you, so it can be saved with your email if you join the waitlist.",
-              "Until you close the tab",
             ],
           ]}
         />
